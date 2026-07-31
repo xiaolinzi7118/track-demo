@@ -21,8 +21,22 @@
 
     <div class="tip-text">{{ tipText }}</div>
 
-    <el-dialog v-model="previewVisible" title="图片预览" width="760px" append-to-body>
-      <div class="dialog-image-wrap">
+    <el-dialog
+      v-model="previewVisible"
+      title="图片预览"
+      width="760px"
+      append-to-body
+      :destroy-on-close="markerEnabled"
+    >
+      <ImageMarkerEditor
+        v-if="markerEnabled"
+        :src="previewUrl"
+        :markers="markers || []"
+        :editable="markerEditable"
+        :readonly="readonly"
+        @update:markers="handleMarkersUpdate"
+      />
+      <div v-else class="dialog-image-wrap">
         <img class="dialog-image" :src="previewUrl" alt="preview" />
       </div>
     </el-dialog>
@@ -33,6 +47,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getImagePreviewBlob, uploadImage } from '../api/file'
+import ImageMarkerEditor from './ImageMarkerEditor.vue'
 
 const DEFAULT_MAX_SIZE = 2 * 1024 * 1024
 const MIME_TO_EXT = {
@@ -61,14 +76,23 @@ const props = defineProps({
   readonly: {
     type: Boolean,
     default: false
+  },
+  markers: {
+    type: Array,
+    default: undefined
+  },
+  markerEditable: {
+    type: Boolean,
+    default: false
   }
 })
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits(['update:modelValue', 'change', 'update:markers', 'markers-change'])
 
 const uploading = ref(false)
 const previewVisible = ref(false)
 const previewUrl = ref('')
+const markerEnabled = computed(() => props.markerEditable || Array.isArray(props.markers))
 
 const normalizedAccept = computed(() => {
   const raw = Array.isArray(props.accept) ? props.accept : String(props.accept || '').split(',')
@@ -152,9 +176,16 @@ const loadRemotePreview = async (fileId) => {
   }
 }
 
+let previousFileId = props.modelValue
+
 watch(
   () => props.modelValue,
   (fileId) => {
+    if (previousFileId !== fileId && markerEnabled.value) {
+      emit('update:markers', [])
+      emit('markers-change', [])
+    }
+    previousFileId = fileId
     loadRemotePreview(fileId)
   },
   { immediate: true }
@@ -199,7 +230,16 @@ const handleUploadRequest = async (options) => {
 const clearImage = () => {
   emit('update:modelValue', '')
   emit('change', '')
+  if (markerEnabled.value) {
+    emit('update:markers', [])
+    emit('markers-change', [])
+  }
   revokePreviewUrl()
+}
+
+const handleMarkersUpdate = (markers) => {
+  emit('update:markers', markers)
+  emit('markers-change', markers)
 }
 
 const openPreview = () => {

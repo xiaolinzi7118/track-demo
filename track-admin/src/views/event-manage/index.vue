@@ -205,6 +205,8 @@
         <el-form-item label="页面截图">
           <ImageUpload
             v-model="form.pageScreenshotFileId"
+            v-model:markers="form.pageScreenshotMarkers"
+            marker-editable
             :accept="['jpg', 'jpeg', 'png']"
             :max-size="2 * 1024 * 1024"
           />
@@ -386,6 +388,7 @@ const form = reactive({
   requirementId: '',
   description: '',
   pageScreenshotFileId: '',
+  pageScreenshotMarkers: [],
   urlPattern: ''
 })
 
@@ -566,6 +569,7 @@ const resetForm = () => {
   form.requirementId = ''
   form.description = ''
   form.pageScreenshotFileId = ''
+  form.pageScreenshotMarkers = []
   form.urlPattern = ''
   paramsList.value = []
 }
@@ -587,6 +591,7 @@ const handleEdit = async (row) => {
   form.requirementId = row.requirementId
   form.description = row.description || ''
   form.pageScreenshotFileId = row.pageScreenshotFileId || ''
+  form.pageScreenshotMarkers = Array.isArray(row.pageScreenshotMarkers) ? row.pageScreenshotMarkers : []
   form.urlPattern = row.urlPattern || ''
   const originalParams = safeParseParams(row.params)
   const parsedParams = originalParams

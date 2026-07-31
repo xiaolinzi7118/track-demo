@@ -1,0 +1,32 @@
+schema: spec-driven
+
+context: |
+  Domain: 埋点需求管理平台，包含 Vue 3 管理后台、Spring Boot 后端、原生 JavaScript H5 SDK 和 H5 演示页面。
+  Repository modules: track-admin, track-backend, track-sdk, track-h5-demo, bank-backend。
+  API convention: 管理接口统一返回 { code, message, data }；后端端口 8080，管理后台开发端口 3000。
+  Documentation: 业务说明在“需求文档模块梳理”，接口与数据库说明在 track-backend/docs，Java 规范在“后端代码规范”。
+  Language: 管理平台界面和规格中的业务描述使用中文；代码标识、路径和协议字段保留英文。
+  Data and security: 后端负责最终权限、状态和数据范围校验；图片仅允许 jpg/png、最大 2MB，并通过鉴权接口预览。
+  Change workflow: 新需求先创建 openspec/changes/<change-name> 的 proposal、spec delta、design 和 tasks，完成实现后归档同步主规格。
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
