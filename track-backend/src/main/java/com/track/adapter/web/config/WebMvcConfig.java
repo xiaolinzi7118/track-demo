@@ -1,5 +1,6 @@
 package com.track.adapter.web.config;
 
+import com.track.adapter.web.filter.AuthInterceptor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;

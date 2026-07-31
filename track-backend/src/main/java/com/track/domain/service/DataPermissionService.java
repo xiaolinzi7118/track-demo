@@ -22,10 +22,15 @@ import java.util.stream.Collectors;
 @Service
 public class DataPermissionService {
     /**
-     * DEPT_PARAM_ID 字段。
+     * 部门字典的参数标识。
      */
 
     public static final String DEPT_PARAM_ID = "SYS_DEPT";
+
+    /**
+     * 用户为内置超级管理员时的标记值。
+     */
+    public static final int BUILTIN_SUPER_ADMIN_YES = 1;
 
     @Autowired
     private UserRepository userRepository;
@@ -47,7 +52,7 @@ public class DataPermissionService {
             return false;
         }
         User user = userRepository.findById(userId).orElse(null);
-        return user != null && Integer.valueOf(UserService.BUILTIN_SUPER_ADMIN_YES).equals(user.getIsBuiltinSuperAdmin());
+        return user != null && Integer.valueOf(BUILTIN_SUPER_ADMIN_YES).equals(user.getIsBuiltinSuperAdmin());
     }
     /**
      * getDataScope 方法。

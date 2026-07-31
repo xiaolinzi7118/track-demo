@@ -1,5 +1,6 @@
 package com.track.adapter.web.advice;
 
+import com.track.adapter.web.response.Result;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;

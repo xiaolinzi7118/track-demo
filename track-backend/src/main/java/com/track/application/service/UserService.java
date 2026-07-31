@@ -1,6 +1,7 @@
 package com.track.application.service;
 
 import com.track.adapter.web.response.Result;
+import com.track.domain.service.DataPermissionService;
 import com.track.infrastructure.common.utils.SnowflakeIdGenerator;
 import com.track.infrastructure.dao.po.User;
 import com.track.infrastructure.dao.repository.UserDataDeptRepository;
@@ -27,11 +28,6 @@ import java.util.List;
 
 @Service
 public class UserService {
-    /**
-     * BUILTIN_SUPER_ADMIN_YES 字段。
-     */
-    public static final int BUILTIN_SUPER_ADMIN_YES = 1;
-
     @Autowired
     private UserRepository userRepository;
 
@@ -98,7 +94,7 @@ public class UserService {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(cb.or(
                     cb.isNull(root.get("isBuiltinSuperAdmin")),
-                    cb.notEqual(root.get("isBuiltinSuperAdmin"), BUILTIN_SUPER_ADMIN_YES)
+                    cb.notEqual(root.get("isBuiltinSuperAdmin"), DataPermissionService.BUILTIN_SUPER_ADMIN_YES)
             ));
             if (finalKey != null) {
                 predicates.add(cb.or(
@@ -268,7 +264,8 @@ public class UserService {
      */
 
     public boolean isBuiltInSuperAdmin(User user) {
-        return user != null && Integer.valueOf(BUILTIN_SUPER_ADMIN_YES).equals(user.getIsBuiltinSuperAdmin());
+        return user != null && Integer.valueOf(DataPermissionService.BUILTIN_SUPER_ADMIN_YES)
+                .equals(user.getIsBuiltinSuperAdmin());
     }
 }
 

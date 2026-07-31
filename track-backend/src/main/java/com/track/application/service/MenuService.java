@@ -1,5 +1,6 @@
 package com.track.application.service;
 
+import com.track.domain.service.DataPermissionService;
 import com.track.infrastructure.dao.po.Menu;
 import com.track.infrastructure.dao.po.Role;
 import com.track.infrastructure.dao.po.RoleMenu;
@@ -168,7 +169,8 @@ public class MenuService {
             return false;
         }
         User user = userRepository.findById(userId).orElse(null);
-        return user != null && Integer.valueOf(UserService.BUILTIN_SUPER_ADMIN_YES).equals(user.getIsBuiltinSuperAdmin());
+        return user != null && Integer.valueOf(DataPermissionService.BUILTIN_SUPER_ADMIN_YES)
+                .equals(user.getIsBuiltinSuperAdmin());
     }
 
     private Set<Long> collectViewablePageIds(Set<Long> menuIds, List<Menu> allMenus) {
